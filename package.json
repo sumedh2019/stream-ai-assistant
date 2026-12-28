@@ -1,0 +1,13 @@
+{
+  "name": "nova-stream-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Original offline-first AI voice assistant for streamers (dashboard + OBS overlay)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

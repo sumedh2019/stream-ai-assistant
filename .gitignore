@@ -1,0 +1,18 @@
+# Secrets & local runtime data
+data.json
+*.log
+
+# Dependencies (Nova uses zero npm deps, but ignore if added later)
+node_modules/
+
+# Local music files (copyright)
+music/*.mp3
+music/*.wav
+music/*.ogg
+music/*.m4a
+music/*.webm
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/

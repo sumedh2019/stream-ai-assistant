@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova — OBS Overlay</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body data-theme="neon">
+  <div class="overlay">
+    <div class="avatar" id="avatar">
+      <div class="orb" id="orb"><span class="core"></span></div>
+      <div class="name" id="name">Nova</div>
+      <div class="status" id="status">Online</div>
+    </div>
+    <div class="alert" id="alert" hidden>
+      <div class="alert-title" id="alertTitle">Alert</div>
+      <div class="alert-body" id="alertBody"></div>
+    </div>
+    <div class="chat-ticker" id="chatTicker" hidden></div>
+    <div class="caption" id="caption" hidden></div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova — All-in-One Stream AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="neon">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="orb" id="orb"><span class="orb-core"></span></div>
+        <div>
+          <h1 id="brandName">Nova</h1>
+          <p class="subtitle">All-in-one AI voice assistant for streamers · offline-first</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="status" id="status">Connecting…</span>
+        <button id="settingsBtn" class="btn ghost">⚙ Settings</button>
+        <a class="btn ghost" href="overlay.html" target="_blank">Open Overlay</a>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="chat">💬 Chat &amp; Voice</button>
+      <button class="tab" data-tab="stream">🎛 Stream Panel</button>
+      <button class="tab" data-tab="twitch">💜 Twitch Chat</button>
+      <button class="tab" data-tab="looks">🎨 Themes &amp; Stats</button>
+      <button class="tab" data-tab="music">🎵 Music</button>
+    </nav>
+
+    <!-- TAB: CHAT -->
+    <section class="tabview active" id="tab-chat">
+      <div class="grid">
+        <div class="panel chat-panel">
+          <div class="panel-head">
+            <h2>Conversation</h2>
+            <span class="hint" id="voiceHint">Speech recognition needs Chrome or Edge</span>
+          </div>
+          <div class="messages" id="messages"></div>
+          <div class="compose">
+            <button id="micBtn" class="btn mic" title="Push to talk / toggle listening">🎤 Talk</button>
+            <input id="input" type="text" placeholder="Type a command or message… (try 'help')" autocomplete="off" />
+            <button id="sendBtn" class="btn primary">Send</button>
+          </div>
+          <div class="quick-row">
+            <button class="chip" data-cmd="help">help</button>
+            <button class="chip" data-cmd="time">time</button>
+            <button class="chip" data-cmd="fact">fact</button>
+            <button class="chip" data-cmd="alert Hype in chat!">alert</button>
+            <button class="chip" data-cmd="hype Let's gooo!">hype</button>
+            <button class="chip" data-cmd="remind me in 1 min to check chat">reminder</button>
+            <button class="chip" data-cmd="stats">stats</button>
+          </div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head"><h2>Voice &amp; Wake Word</h2></div>
+            <label class="toggle"><input id="wakeEnabled" type="checkbox" /> <span>Always listen for wake word</span></label>
+            <label class="field"><span>Wake phrase</span><input id="wakePhrase" type="text" placeholder="nova" /></label>
+            <label class="field"><span>Voice</span><select id="voiceSelect"></select></label>
+            <label class="field"><span>Speed (<b id="rateVal">1.0</b>x)</span><input id="rate" type="range" min="0.6" max="1.6" step="0.1" value="1.0" /></label>
+            <label class="field"><span>Pitch (<b id="pitchVal">1.0</b>)</span><input id="pitch" type="range" min="0.5" max="1.5" step="0.1" value="1.0" /></label>
+            <label class="field"><span>Local STT endpoint (optional, offline Whisper/Vosk server)</span><input id="localSttUrl" type="text" placeholder="http://127.0.0.1:2700" /></label>
+            <div class="row">
+              <button id="speakTest" class="btn ghost">Test Voice</button>
+              <button id="nextVoice" class="btn ghost">Switch Voice</button>
+              <button id="stopSpeak" class="btn ghost">Stop</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Notes</h2><button id="clearNotes" class="btn tiny ghost">Clear</button></div>
+            <ul class="notes" id="notes"></ul>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: STREAM PANEL -->
+    <section class="tabview" id="tab-stream">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head"><h2>OBS Control</h2><span class="status" id="obsStatus">Disconnected</span></div>
+          <div class="panel-head"><span class="small">Scenes</span></div>
+          <div class="scenes" id="scenes"><span class="small">Connect OBS in Settings to load scenes.</span></div>
+          <div class="row" style="margin-top:12px">
+            <button id="obsReconnect" class="btn ghost">Reconnect OBS</button>
+            <button class="btn ghost" data-alert="Starting Soon · Be right back!">Starting Soon Alert</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Quick Alerts</h2></div>
+          <label class="field"><span>Alert message</span><input id="alertInput" type="text" placeholder="New follower, raid, donation…" /></label>
+          <div class="row">
+            <button id="sendInfoAlert" class="btn primary">Send Alert</button>
+            <button id="sendHypeAlert" class="btn mic">Hype Alert</button>
+          </div>
+          <h3 style="margin:18px 0 8px;font-size:13px;color:var(--muted)">OBS Browser Source</h3>
+          <code id="overlayUrl"></code>
+          <p class="small">Add a Browser Source in OBS with the URL above. Background is transparent; avatar, captions and alerts appear on stream.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB: TWITCH -->
+    <section class="tabview" id="tab-twitch">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Twitch Chat Feed</h2><span class="status" id="twitchStatus">Disconnected</span></div>
+          <div class="chat-feed" id="twitchFeed"><p class="small">Enable Twitch in Settings and reconnect to see live chat.</p></div>
+          <div class="compose">
+            <input id="twitchInput" type="text" placeholder="Send a message to Twitch chat…" />
+            <button id="twitchSend" class="btn primary">Send</button>
+          </div>
+        </section>
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head"><h2>Twitch Setup</h2></div>
+            <p class="small">Use an OAuth token from <b>twitchapps.com/tmi</b> (never share it). Viewers can type <code>!nova help</code> in chat to trigger Nova.</p>
+            <label class="toggle"><input id="twitchReply" type="checkbox" /> <span>Reply to !nova commands in chat</span></label>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: LOOKS & STATS -->
+    <section class="tabview" id="tab-looks">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Avatar Themes</h2></div>
+          <div class="themes" id="themes"></div>
+          <p class="small">Themes apply to both the dashboard avatar and the OBS overlay in real time.</p>
+        </section>
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head"><h2>Analytics</h2></div>
+            <div class="stats" id="stats"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB: MUSIC -->
+    <section class="tabview" id="tab-music">
+      <div class="grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Local Music</h2></div>
+          <p class="small">Drop <b>.mp3 / .wav / .ogg / .m4a</b> files into <code>C:\Users\Dell\stream-ai-assistant\music</code>, then refresh.</p>
+          <div class="row" style="margin-bottom:12px">
+            <button id="musicRefresh" class="btn ghost">Refresh List</button>
+            <button id="musicPlay" class="btn primary">⏵ Play</button>
+            <button id="musicPause" class="btn ghost">⏸ Pause</button>
+          </div>
+          <ul class="tracklist" id="tracklist"></ul>
+          <audio id="audioPlayer"></audio>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div class="alert-stack" id="alertStack"></div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="panel-head"><h2>Settings</h2><button class="btn tiny ghost" id="closeSettings">Close</button></div>
+      <div class="modal-scroll">
+        <h3>General &amp; Online AI (optional)</h3>
+        <label class="field"><span>Assistant name</span><input id="setName" type="text" /></label>
+        <label class="field"><span>Online API URL</span><input id="setApiUrl" type="text" placeholder="https://api.openai.com/v1" /></label>
+        <label class="field"><span>API Key</span><input id="setApiKey" type="password" placeholder="sk-..." /></label>
+        <label class="field"><span>Model</span><input id="setModel" type="text" placeholder="gpt-4o-mini" /></label>
+
+        <h3>OBS WebSocket (v5)</h3>
+        <label class="toggle"><input id="setObsEnabled" type="checkbox" /> <span>Enable OBS integration</span></label>
+        <label class="field"><span>Host</span><input id="setObsHost" type="text" value="127.0.0.1" /></label>
+        <label class="field"><span>Port</span><input id="setObsPort" type="number" value="4455" /></label>
+        <label class="field"><span>WebSocket password</span><input id="setObsPassword" type="password" /></label>
+
+        <h3>Twitch Chat</h3>
+        <label class="toggle"><input id="setTwitchEnabled" type="checkbox" /> <span>Enable Twitch chat</span></label>
+        <label class="field"><span>Bot username</span><input id="setTwitchUsername" type="text" /></label>
+        <label class="field"><span>OAuth token (oauth:...)</span><input id="setTwitchToken" type="password" /></label>
+        <label class="field"><span>Channel</span><input id="setTwitchChannel" type="text" /></label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button id="saveSettings" class="btn primary">Save &amp; Connect</button>
+        <button id="reconnectAll" class="btn ghost">Reconnect</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
